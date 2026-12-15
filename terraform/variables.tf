@@ -21,5 +21,6 @@ variable "controller_private_ip" {
 }
 variable "vm_size" {
   type    = string
-  default = "Standard_B2s_v2"
+  default = "Standard_D2as_v4"
 }
+git diff
