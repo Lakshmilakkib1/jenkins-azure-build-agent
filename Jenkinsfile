@@ -53,7 +53,7 @@ pipeline {
             when { expression { env.OPERATION in ['apply', 'destroy'] } }
             steps {
                 timeout(time: 15, unit: 'MINUTES') {
-                    input message: "Approve ${env.OPERATION} for the agent only? Review the console plan.", ok: 'Approve', submitter: 'admin'
+                    input message: "Approve ${env.OPERATION} for the agent only? Review the console plan.", ok: 'Approve', submitter: 'jenkinstest'
                 }
             }
         }
