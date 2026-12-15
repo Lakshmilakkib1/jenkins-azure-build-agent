@@ -1,0 +1,36 @@
+pipeline {
+    agent { label 'azure-agent' }
+    options { skipDefaultCheckout(true) }
+    stages {
+        stage('Verify Agent') {
+            steps {
+                sh '''
+                    echo "Node: $NODE_NAME"
+                    hostname
+                    whoami
+                    java -version
+                    git --version
+                    pwd
+                    test "$NODE_NAME" = "azure-agent-01"
+                '''
+            }
+        }
+        stage('Build') {
+            steps {
+                sh 'mkdir -p build; printf "%s\\n" "Hello from Azure Jenkins Agent!" > build/result.txt'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'grep -Fx "Hello from Azure Jenkins Agent!" build/result.txt'
+            }
+        }
+        stage('Archive') {
+            steps { archiveArtifacts artifacts: 'build/result.txt', fingerprint: true }
+        }
+    }
+    post {
+        success { echo 'AGENT BUILD SUCCESS' }
+        failure { echo 'AGENT BUILD FAILED' }
+    }
+}

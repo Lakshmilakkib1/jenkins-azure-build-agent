@@ -1,0 +1,5 @@
+{
+  "location": "centralindia",
+  "existing_subnet_id": "/subscriptions/REPLACE/resourceGroups/rg-jenkins-lab/providers/Microsoft.Network/virtualNetworks/jenkins-vnet/subnets/jenkins-subnet",
+  "controller_private_ip": "10.20.1.4"
+}

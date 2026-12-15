@@ -1,0 +1,24 @@
+Fresh provisioning plan:
+Plan: 5 to add, 0 to change, 0 to destroy.
+[Manual approval]
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+agent_private_ip = "10.20.1.5" (example only)
+agent_vm_name = "jenkins-agent-vm"
+agent_resource_group = "rg-jenkins-agent"
+Finished: SUCCESS
+
+Azure verification: Provisioning succeeded; VM running; cloud-init status: done.
+Jenkins node log: Agent successfully connected and online
+
+Test pipeline:
+Running on azure-agent-01
+Node: azure-agent-01
+jenkins-agent-vm
+agentuser
+openjdk version "21.0.x"
+Hello from Azure Jenkins Agent!
+AGENT BUILD SUCCESS
+Finished: SUCCESS
+
+Destroy: Plan: 0 to add, 0 to change, 5 to destroy.
+Apply complete! Resources: 0 added, 0 changed, 5 destroyed.

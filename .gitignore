@@ -1,0 +1,11 @@
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+*.pem
+*.key
+.env
+# Only the generated public key agent.pub belongs in Git.
