@@ -23,4 +23,3 @@ variable "vm_size" {
   type    = string
   default = "Standard_D2as_v4"
 }
-git diff
